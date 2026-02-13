@@ -393,8 +393,6 @@ model Conversation {
   title String?
   type  ConversationType @default(PRIVATE)
 
-  participantIds String[]
-
   messages     Message[]
   participants ConversationParticipant[]
 
@@ -402,7 +400,6 @@ model Conversation {
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
 
-  @@index([participantIds])
   @@map("conversations")
 }
 

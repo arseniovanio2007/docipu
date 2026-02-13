@@ -7,7 +7,10 @@ Object.defineProperty(exports, "__esModule", { value: true });
 
 const {
   Decimal,
-  objectEnumValues,
+  DbNull,
+  JsonNull,
+  AnyNull,
+  NullTypes,
   makeStrictEnum,
   Public,
   getRuntime,
@@ -21,12 +24,12 @@ exports.Prisma = Prisma
 exports.$Enums = {}
 
 /**
- * Prisma Client JS version: 6.19.2
- * Query Engine version: c2990dca591cba766e3b7ef5d9e8a84796e47ab7
+ * Prisma Client JS version: 7.4.0
+ * Query Engine version: ab56fe763f921d033a6c195e7ddeb3e255bdbb57
  */
 Prisma.prismaVersion = {
-  client: "6.19.2",
-  engine: "c2990dca591cba766e3b7ef5d9e8a84796e47ab7"
+  client: "7.4.0",
+  engine: "ab56fe763f921d033a6c195e7ddeb3e255bdbb57"
 }
 
 Prisma.PrismaClientKnownRequestError = () => {
@@ -98,15 +101,11 @@ In case this error is unexpected for you, please report it in https://pris.ly/pr
 /**
  * Shorthand utilities for JSON filtering
  */
-Prisma.DbNull = objectEnumValues.instances.DbNull
-Prisma.JsonNull = objectEnumValues.instances.JsonNull
-Prisma.AnyNull = objectEnumValues.instances.AnyNull
+Prisma.DbNull = DbNull
+Prisma.JsonNull = JsonNull
+Prisma.AnyNull = AnyNull
 
-Prisma.NullTypes = {
-  DbNull: objectEnumValues.classes.DbNull,
-  JsonNull: objectEnumValues.classes.JsonNull,
-  AnyNull: objectEnumValues.classes.AnyNull
-}
+Prisma.NullTypes = NullTypes
 
 
 
@@ -289,7 +288,6 @@ exports.Prisma.ConversationScalarFieldEnum = {
   id: 'id',
   title: 'title',
   type: 'type',
-  participantIds: 'participantIds',
   lastMessageAt: 'lastMessageAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -386,20 +384,191 @@ exports.Prisma.JsonNullValueInput = {
   JsonNull: Prisma.JsonNull
 };
 
-exports.Prisma.QueryMode = {
-  default: 'default',
-  insensitive: 'insensitive'
-};
-
 exports.Prisma.NullsOrder = {
   first: 'first',
   last: 'last'
+};
+
+exports.Prisma.UserOrderByRelevanceFieldEnum = {
+  id: 'id',
+  email: 'email',
+  password: 'password',
+  name: 'name',
+  department: 'department',
+  avatar: 'avatar',
+  phone: 'phone',
+  refreshToken: 'refreshToken',
+  image: 'image'
+};
+
+exports.Prisma.AccountOrderByRelevanceFieldEnum = {
+  userId: 'userId',
+  type: 'type',
+  provider: 'provider',
+  providerAccountId: 'providerAccountId',
+  refresh_token: 'refresh_token',
+  access_token: 'access_token',
+  token_type: 'token_type',
+  scope: 'scope',
+  id_token: 'id_token',
+  session_state: 'session_state'
+};
+
+exports.Prisma.SessionOrderByRelevanceFieldEnum = {
+  sessionToken: 'sessionToken',
+  userId: 'userId'
+};
+
+exports.Prisma.VerificationTokenOrderByRelevanceFieldEnum = {
+  identifier: 'identifier',
+  token: 'token'
+};
+
+exports.Prisma.StudentOrderByRelevanceFieldEnum = {
+  id: 'id',
+  fullName: 'fullName',
+  registration: 'registration',
+  processNumber: 'processNumber',
+  bi: 'bi',
+  address: 'address',
+  parentName: 'parentName',
+  parentBi: 'parentBi',
+  parentPhone: 'parentPhone',
+  parentEmail: 'parentEmail',
+  locker: 'locker',
+  drawer: 'drawer',
+  row: 'row',
+  column: 'column',
+  cell: 'cell'
+};
+
+exports.Prisma.RoomOrderByRelevanceFieldEnum = {
+  id: 'id',
+  name: 'name',
+  description: 'description',
+  block: 'block',
+  floor: 'floor'
+};
+
+exports.Prisma.ClassRoomOrderByRelevanceFieldEnum = {
+  id: 'id',
+  name: 'name',
+  grade: 'grade',
+  section: 'section',
+  roomId: 'roomId',
+  courseId: 'courseId'
+};
+
+exports.Prisma.EnrollmentOrderByRelevanceFieldEnum = {
+  id: 'id',
+  studentId: 'studentId',
+  classId: 'classId'
+};
+
+exports.Prisma.DocumentOrderByRelevanceFieldEnum = {
+  id: 'id',
+  docNumber: 'docNumber',
+  title: 'title',
+  subject: 'subject',
+  content: 'content',
+  senderId: 'senderId',
+  department: 'department',
+  fileUrl: 'fileUrl',
+  studentId: 'studentId'
+};
+
+exports.Prisma.DocumentSendingOrderByRelevanceFieldEnum = {
+  id: 'id',
+  type: 'type',
+  recipient: 'recipient',
+  department: 'department',
+  fileUrl: 'fileUrl',
+  fileName: 'fileName',
+  mimeType: 'mimeType',
+  message: 'message',
+  senderId: 'senderId'
+};
+
+exports.Prisma.GradeOrderByRelevanceFieldEnum = {
+  id: 'id',
+  subject: 'subject',
+  classId: 'classId',
+  period: 'period',
+  fileUrl: 'fileUrl',
+  observations: 'observations',
+  createdById: 'createdById'
+};
+
+exports.Prisma.ConversationOrderByRelevanceFieldEnum = {
+  id: 'id',
+  title: 'title'
 };
 
 exports.Prisma.JsonNullValueFilter = {
   DbNull: Prisma.DbNull,
   JsonNull: Prisma.JsonNull,
   AnyNull: Prisma.AnyNull
+};
+
+exports.Prisma.QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+};
+
+exports.Prisma.MessageOrderByRelevanceFieldEnum = {
+  id: 'id',
+  conversationId: 'conversationId',
+  senderId: 'senderId',
+  content: 'content'
+};
+
+exports.Prisma.ConversationParticipantOrderByRelevanceFieldEnum = {
+  id: 'id',
+  conversationId: 'conversationId',
+  userId: 'userId'
+};
+
+exports.Prisma.ScheduleOrderByRelevanceFieldEnum = {
+  id: 'id',
+  classId: 'classId',
+  startTime: 'startTime',
+  endTime: 'endTime',
+  subject: 'subject'
+};
+
+exports.Prisma.NotificationOrderByRelevanceFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  title: 'title',
+  content: 'content',
+  link: 'link'
+};
+
+exports.Prisma.ActivityLogOrderByRelevanceFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  action: 'action',
+  entity: 'entity',
+  entityId: 'entityId',
+  description: 'description',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent'
+};
+
+exports.Prisma.ReportOrderByRelevanceFieldEnum = {
+  id: 'id',
+  type: 'type',
+  title: 'title',
+  description: 'description',
+  classId: 'classId',
+  studentId: 'studentId',
+  createdById: 'createdById'
+};
+
+exports.Prisma.CourseOrderByRelevanceFieldEnum = {
+  id: 'id',
+  name: 'name',
+  description: 'description'
 };
 exports.Role = exports.$Enums.Role = {
   ADMIN: 'ADMIN',
